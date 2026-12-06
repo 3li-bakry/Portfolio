@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>portfolio</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <style>
+        #span1{
+            color : rgb(135, 12, 213);
+            font-weight : bolder;
+            font-size : 25px
+        }
+
+        #hero{
+            background: url(1796149639970.jpg);
+        }
+
+        .sec1{
+            background-color: antiquewhite;
+            overflow: hidden;
+            width: 400px;
+        }
+        
+        .cards{
+            display: flex;
+            column-gap: 20px;
+        }
+
+        .card1{
+            min-width: 150px;
+            height: 200px;
+            background-color: blue;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-cf{
+            display: flex;
+            flex-direction: row;
+            width: 30%;
+        }
+
+        .cards-cf{
+            display: flex;
+            flex-direction: row;
+            justify-content: space-evenly;
+        }
+
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand bg-dark text-light">
+        <div class="container-fluid">
+            <a href="#" class="navbar-brand text-white"><span id="span1"><\></span>Portfolio</a>
+            <div class="navbar-nav bg-dark">
+                <a href="" class="nav-link nav-item text-light" active>Home</a>
+                <a href="" class="nav-link nav-item text-light">Projects</a>
+                <a href="" class="nav-link nav-item text-light">Certificates</a>
+                <a href="" class="nav-link nav-item text-light">Contact</a>
+            </div>
+            <a href="index.html" class="btn btn-primary">⚙️Admin</a>
+        </div>
+    </nav>
+    <div class="container-fluid d-flex" id="hero"  style="display: flex; justify-content: space-evenly;">
+        <div class=""><h1> Hi, I'm <span style="color: rgb(135, 12, 213);">Ali Mohamed Ali Bakry</span></h1>
+        <h2>Web & UI Developer</h2>
+        <p>Crafting modern websites and user-friendly interfaces with clean code and design.</p>
+        <a href="#" class="btn btn-primary">🚀 View My Projects</a>
+        <a href="#" class="btn btn-outline">✉️ Contact Me</a></div>
+        <div><img src="" alt="profile image"></div>
+    </div>
+    <main>
+        <section class="mt-5">
+            <section class="container-fluid">
+                <h4><span>📁</span>My Projects</h4>
+                <p>Some Of My Notable Projects</p>
+            </section>
+            <button class="btn btn-primary" id="btn_left"><</button>
+            <section class="sec1">
+                <section class="cards">
+                <div class="card card1">
+                    <img src="" alt="">
+                    <p>dhdhd</p>
+                </div>
+                <div class="card card1">
+                    <img src="" alt="">
+                    <p>dhdhd</p>
+                </div>
+                <div class="card card1">
+                    <p>ndnfjfn</p>
+                </div>
+                <div class="card card1">
+                    <p>djdbfbfb</p>
+                </div>
+                <div class="card card1">
+                    <p>hdhfjfn</p>
+                </div>
+                </section>
+            </section>
+            <button class="btn btn-primary" id="btn_right">></button>
+        </section>
+        <section class="container-fluid mt-5 ">
+            <section class="container-fluid">
+                <h4>🏆Certificates</h4>
+            </section>
+            <section class="container-fluid cards-cf mt-5">
+                <div class="card card-cf">
+                    <img src="Ghabbour.jpg" alt="Ghabbour Logo" class="me-3 ms-2" width="10">
+                    <div>
+                        <h5>2nd Place - First Year</h5>
+                        <p>Ghabbour 2 School</p>
+                        <div class="badge bg-dark">2025</div>
+                    </div>
+                </div>
+                <div class="card card-cf">
+                    <img src="oracle.png" alt="Oracle Logo" class="me-3 ms-2">
+                    <div>
+                        <h5>Database Design</h5>
+                        <p>Oracle</p>
+                        <div class="badge bg-dark">2025</div>
+                    </div>
+                </div>
+                <div class="card card-cf">
+                    <img src="oracle.png" alt="Oracle Logo" class="me-3 ms-2">
+                    <div>
+                        <h5>Database Programming with SQL</h5>
+                        <p>Oracle</p>
+                        <div class="badge bg-dark">2025</div>
+                    </div>
+                </div>
+            </section>
+        </section>
+    </main>
+</body>
+<script>
+    const cards = document.querySelector('.cards')
+    const b_left = document.querySelector('#btn_left')
+    const b_right = document.querySelector('#btn_right')
+
+    let position = 0;
+    const step = 150;
+
+
+    b_left.addEventListener("click" , () => {
+        position += step;
+        cards.style.transform = `translateX(${position})px`;
+    });
+
+    b_right.addEventListener("click" , () => {
+            position -= step;
+            cards.style.transform = `translateX(${position})px`;
+    });
+    
+
+</script>
+</html> 
