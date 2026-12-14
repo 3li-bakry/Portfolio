@@ -1,0 +1,164 @@
+body::selection{
+    background-color: rgb(171, 27, 255);
+    color: black;
+}
+
+#span1{
+    color : rgb(135, 12, 213);
+    font-weight : bolder;
+    font-size : 25px
+}
+
+#hero{
+    background: linear-gradient(rgba(0, 0, 0, 0.116)) , url(1796149639970.jpg);
+    height: 500px;
+    position: relative;
+}
+
+.projects{
+    position: relative;    
+    
+}
+
+.cards{
+    background-color: rgba(214, 214, 214, 0.308);
+    display: flex;
+    column-gap: 50px;
+    margin-left: 4.5%;
+    border-radius: 15px;
+    width: 90%;
+    overflow-x: hidden;
+    position: relative;
+    z-index: 2;
+    padding: 20px;
+
+}
+
+.cards1{
+    background-color: rgba(240, 240, 240, 0);
+    display: flex;
+    column-gap: 50px;
+    transition: transform 0.5s;
+    margin-left: 4.5%;
+    border-radius: 15px;
+    width: 90%;
+    position: relative;
+}
+
+.card{
+    min-width: 20%;
+    height: 400px;
+    background-color: rgb(255, 255, 255);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 0px;
+    box-shadow: 0px 0px 20px rgb(0, 17, 250);
+}
+
+*{
+    color: white;
+}
+
+.hero-content{
+    display: flex;
+    flex-direction: column;
+    margin-top: -200px;
+    line-height: 50px;
+}
+
+.pro{
+    box-shadow: 0px 0px 50px white;
+}
+
+.card-img{
+    border-radius: 5px 5px 0px 0px;
+    margin-top: 0%;
+    max-height: 80%;
+    max-width: 100%;
+}
+
+#btn_right{
+    position: absolute;
+    right: 1.5%;
+    top: 41%;
+    border: none;
+    color: rgb(255, 255, 255);
+    font-size: 30px;
+}
+
+#btn_left{
+    position: absolute;
+    left: 1.5%;
+    top: 41%;
+    border: none;
+    color: rgb(255, 255, 255);
+    font-size: 30px;
+    z-index: 10;
+}
+
+#h5{
+    font-size: 20px;
+}
+
+.p-card{
+    color: black;
+}
+
+.card-body{
+    width: 100%;
+}
+
+.card-cf{
+    display: flex;
+    flex-direction: row;
+    padding: 5px;
+    width: 22%;
+    background-color: white;
+    border-radius: 20px;
+    box-shadow: 0px 0px 10px black;
+}
+
+.cards-cf{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    align-items: center;
+    padding-bottom: 10px;
+}
+
+.logo{
+    width: 50px;
+    height: 50px;
+}
+
+.gray-div{
+    background-color: rgba(214, 214, 214, 0.596);
+    padding: 10px;
+    margin-bottom: 10%;
+}
+
+.view{
+    width: 100%;
+    text-decoration: none;
+    color: white;
+}
+
+
+.con_div{
+    display: flex;
+    flex-direction: column; 
+    align-items: center; 
+    justify-content: space-evenly;
+    box-shadow: 0px 0px 20px black;
+    border-radius: 20px;
+    width: 20%;
+
+}
+
+.cons_div{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+}
