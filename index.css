@@ -169,3 +169,7 @@ body::selection{
     height: 50px;
     margin-top: 5px;
 }
+
+.project-card{
+    min-width: 25%;
+}
