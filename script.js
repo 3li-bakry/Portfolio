@@ -18,7 +18,7 @@ b_left.addEventListener("click" , () => {
 });
 
 b_right.addEventListener("click" , () => {
-    if(position == -480){
+    if(position == -600){
         return
     }
         position -= step;
