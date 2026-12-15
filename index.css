@@ -174,3 +174,216 @@ body::selection{
 .project-card{
     min-width: 25%;
 }
+
+/* ============================= /
+/       MOBILE RESPONSIVE       /
+/ ============================= */
+
+* {
+  box-sizing: border-box;
+  }
+
+html, body {
+max-width: 100%;
+overflow-x: hidden;
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+
+/* Navbar */
+.navbar .container-fluid {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px;
+}
+
+.navbar-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+}
+
+.navbar-nav .nav-link {
+    font-size: 13px;
+    padding: 5px 8px;
+}
+
+.navbar-brand {
+    font-size: 18px;
+}
+
+/* Hero Section */
+#hero {
+    height: auto;
+    min-height: 600px;
+    padding: 40px 10px;
+}
+
+#hero > div {
+    width: 100% !important;
+    flex-direction: column-reverse;
+    justify-content: center !important;
+    text-align: center;
+    gap: 25px;
+}
+
+#hero img {
+    width: 220px;
+    max-width: 75%;
+    height: auto;
+}
+
+.hero-content {
+    margin-top: 0;
+    line-height: 1.5;
+    align-items: center;
+}
+
+.hero-content h1 {
+    font-size: 28px;
+}
+
+.hero-content h2 {
+    font-size: 21px;
+}
+
+.hero-content p {
+    font-size: 14px;
+}
+
+/* Projects */
+.cards {
+    width: 95%;
+    margin: auto;
+    padding: 15px;
+    column-gap: 15px;
+}
+
+.cards1 {
+    margin-left: 0;
+    width: 100%;
+    column-gap: 15px;
+}
+
+.card,
+.project-card {
+    min-width: 75%;
+    height: 380px;
+}
+
+.card-img {
+    max-width: 100%;
+    object-fit: contain;
+}
+
+#btn_left {
+    left: 0;
+    font-size: 22px;
+}
+
+#btn_right {
+    right: 0;
+    font-size: 22px;
+}
+
+/* Certificates */
+.cards-cf {
+    flex-direction: column;
+    gap: 15px;
+}
+
+.card-cf {
+    width: 90%;
+    max-width: 450px;
+    align-items: center;
+}
+
+/* Contact */
+.cons_div {
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.con_div {
+    width: 45%;
+    min-height: 150px;
+}
+
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+
+#span1 {
+    font-size: 20px;
+}
+
+.navbar .btn {
+    font-size: 12px;
+    padding: 5px 8px;
+}
+
+.navbar-nav .nav-link {
+    font-size: 11px;
+    padding: 5px;
+}
+
+#hero {
+    min-height: 550px;
+}
+
+#hero img {
+    width: 180px;
+}
+
+.hero-content h1 {
+    font-size: 24px;
+}
+
+.hero-content h2 {
+    font-size: 18px;
+}
+
+.hero-content p {
+    font-size: 13px;
+}
+
+.hero-content .btn {
+    font-size: 12px;
+    margin: 3px;
+}
+
+.card,
+.project-card {
+    min-width: 90%;
+    height: 360px;
+}
+
+.cards {
+    padding: 10px;
+}
+
+.card-cf {
+    width: 100%;
+    padding: 12px;
+}
+
+.card-cf h5 {
+    font-size: 15px;
+}
+
+.card-cf p {
+    font-size: 13px;
+}
+
+.con_div {
+    width: 100%;
+}
+
+.gray-div {
+    padding: 15px;
+}
+
+}
