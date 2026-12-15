@@ -106,10 +106,12 @@ body::selection{
 
 .p-card{
     color: black;
+z-index: 1;
 }
 
 .card-body{
     width: 100%;
+z-index: 2;
 }
 
 .card-cf{
@@ -139,6 +141,7 @@ body::selection{
     background-color: rgba(214, 214, 214, 0.596);
     padding: 10px;
     margin-bottom: 10%;
+z-index: 3;
 }
 
 .view{
