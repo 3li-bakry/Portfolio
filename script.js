@@ -17,6 +17,40 @@ b_left.addEventListener("click" , () => {
     
 });
 
+// Touch Swipe Support
+
+let touchStartX = 0;
+let touchEndX = 0;
+
+cards.addEventListener("touchstart", (e) => {
+touchStartX = e.changedTouches[0].screenX;
+}, { passive: true });
+
+cards.addEventListener("touchend", (e) => {
+touchEndX = e.changedTouches[0].screenX;
+
+let difference = touchStartX - touchEndX;
+
+if (Math.abs(difference) < 40) {
+    return;
+}
+
+if (difference > 0) {
+    // Swipe Left
+    if (position > -600) {
+        position -= step;
+    }
+} else {
+    // Swipe Right
+    if (position < 0) {
+        position += step;
+    }
+}
+
+cards.style.transform = `translateX(${position}px)`;
+
+}, { passive: true });
+
 b_right.addEventListener("click" , () => {
     if(position == -600){
         return
