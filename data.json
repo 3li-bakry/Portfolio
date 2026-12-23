@@ -1,0 +1,59 @@
+{
+  "projects": [
+    {
+      "title": "Burger Web",
+      "description": "A restaurant landing page showcasing handcrafted burgers, featured menu items, and delivery highlights.",
+      "image": "images/burger.jpg",
+      "technologies": ["HTML", "CSS"],
+      "link": ""
+    },
+    {
+      "title": "EgyBest Redesign",
+      "description": "A cleaner Arabic RTL redesign of the EgyBest movie browsing layout with organized categories and cards.",
+      "image": "images/egybest.jpg",
+      "technologies": ["HTML", "CSS"],
+      "link": ""
+    },
+    {
+      "title": "TECHNOVA Store",
+      "description": "An electronics storefront layout with category filters, featured product cards, price comparison table, and newsletter box.",
+      "image": "images/technova.jpg",
+      "technologies": ["HTML", "CSS"],
+      "link": ""
+    },
+    {
+      "title": "Coffee Smell",
+      "description": "A coffee shop website featuring product cards, category tabs, a price list table, and customer reviews.",
+      "image": "images/coffee.jpg",
+      "technologies": ["HTML", "CSS"],
+      "link": ""
+    },
+    {
+      "title": "Audi Showcase",
+      "description": "A dark-themed Audi concept page with neon purple styling, car gallery cards, and a sign-up form.",
+      "image": "images/audi.jpg",
+      "technologies": ["HTML", "CSS"],
+      "link": ""
+    }
+  ],
+  "certificates": [
+    {
+      "title": "2nd Place - First Year",
+      "issuer": "Ghabbour 2 School",
+      "year": "2025",
+      "image": "images/ghabbour.jpg"
+    },
+    {
+      "title": "Database Design",
+      "issuer": "Oracle",
+      "year": "2025",
+      "image": "images/oracle.png"
+    },
+    {
+      "title": "Database Programming with SQL",
+      "issuer": "Oracle",
+      "year": "2025",
+      "image": "images/oracle.png"
+    }
+  ]
+}

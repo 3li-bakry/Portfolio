@@ -1,0 +1,38 @@
+:root {
+    --accent: rgb(135, 12, 213);
+    --accent-hover: rgb(112, 8, 179);
+}
+
+body {
+    background-color: #f2f4f8;
+    color: #1f2937;
+}
+
+.brand-accent {
+    color: var(--accent);
+    font-weight: 800;
+    font-size: 1.35rem;
+}
+
+.btn-accent {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
+}
+
+.btn-accent:hover,
+.btn-accent:focus-visible {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+    color: #ffffff;
+}
+
+.admin-shell {
+    background-color: #e5e9f2;
+}
+
+.admin-card {
+    background-color: #ffffff;
+    border-radius: 14px;
+    border: 1px solid rgba(15, 23, 42, 0.06);
+}

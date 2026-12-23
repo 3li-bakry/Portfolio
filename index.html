@@ -1,143 +1,225 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>portfolio</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
-    <link rel="stylesheet" href="index.css">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="sc1.png">
+    <meta name="description" content="Portfolio of Ali Bakry — Web &amp; UI Developer showcasing web projects, certificates, and contact links.">
+    <title>Ali Bakry | Portfolio</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/index.css">
 </head>
 
 <body>
-    <nav class="navbar navbar-expand bg-dark text-light">
-        <div class="container-fluid">
-            <a href="#" class="navbar-brand text-white"><span id="span1"><\></span>Portfolio</a>
-            <div class="navbar-nav bg-dark">
-                <a href="" class="nav-link nav-item text-light" active>Home</a>
-                <a href="#projects" class="nav-link nav-item text-secondary">Projects</a>
-                <a href="#certificates" class="nav-link nav-item text-secondary">Certificates</a>
-                <a href="" class="nav-link nav-item text-secondary">Contact</a>
+    <nav class="navbar navbar-expand-md navbar-dark bg-dark sticky-top shadow-sm">
+        <div class="container">
+            <a href="#home" class="navbar-brand fw-semibold">
+                <span class="brand-accent">&lt;\&gt;</span> Portfolio
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav mx-auto mb-2 mb-md-0 gap-md-2">
+                    <li class="nav-item">
+                        <a href="#home" class="nav-link active" aria-current="page">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#projects" class="nav-link">Projects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#certificates" class="nav-link">Certificates</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#contact" class="nav-link">Contact</a>
+                    </li>
+                </ul>
+                <a href="admin.html" class="btn btn-accent btn-sm px-3">⚙️ Admin</a>
             </div>
-            <a href="admin.html" class="btn btn-primary">⚙️Admin</a>
         </div>
     </nav>
-    <div class="container-fluid d-flex" id="hero">
-        <div class="container-fluid"  style="width: 90%; display: flex; justify-content: space-between; align-items: center; position: relative;">
-            <div class="hero-content mt-2" style="height: 60%;">
-                <h1> Hi, I'm <span style="color: rgb(135, 12, 213);">Ali Bakry</span></h1>
-                <h2 class="mt-1">Web & UI Developer</h2>
-                <p class="mt-2">Crafting modern websites and user-friendly interfaces with clean code and design.</p>
-                <div class="mt-2">
-                    <a href="#projects" class="btn btn-primary">🚀 View My Projects</a>
-                    <a href="#" class="btn btn-outline-light">✉️ Contact Me</a>
+
+    <header id="home" class="hero-section">
+        <div class="container">
+            <div class="hero-inner">
+                <div class="hero-content">
+                    <h1 class="display-5 fw-bold mb-2">
+                        Hi, I'm <span class="accent-text">Ali Bakry</span>
+                    </h1>
+                    <h2 class="h3 fw-normal text-light mb-3">Web &amp; UI Developer</h2>
+                    <p class="lead text-light opacity-75 mb-4">
+                        Crafting modern websites and user-friendly interfaces with clean code and design.
+                    </p>
+                    <div class="d-flex flex-wrap gap-2 hero-actions">
+                        <a href="#projects" class="btn btn-accent px-4">🚀 View My Projects</a>
+                        <a href="#contact" class="btn btn-outline-light px-4">✉️ Contact Me</a>
+                    </div>
+                </div>
+                <div class="hero-image-wrap">
+                    <img src="images/ali.jpg" alt="Portrait of Ali Bakry" class="rounded-circle profile-img">
                 </div>
             </div>
-            <div><img src="Ali2.jpg" alt="profile image" width="350" class="rounded-circle pro"></div>
         </div>
-    </div>
+    </header>
+
     <main>
-        <section class="mt-5 mb-3">
-            <section class="container-fluid text-black">
-                <h4><span>📁</span>My Projects</h4>
-                <p class="text-black">Some Of My Notable Projects</p>
-            </section>
-            
-            <section class="projects container-fluid" id="portfolio_projects">
-                <button class="btn btn-primary" id="btn_left"><</button>
-                <section class="cards container-fluid" id="">
-                    <section class="cards1" id="projects"> 
-                        <div class="card project-card">
-                            <img src="burger.jpeg" alt="picture" class="card-img">
-                            <div class="card-body">
-                                <h6 class="card-title text-center" id="h5">Burger Web</h6>
-                                <p class="card-text p-card">Create Web sell Burger.</p>
-                                <h5 id="h5"></h5>
-                                <button class="btn btn-primary view"><a href="" class="view">View</a></button>
+        <section id="projects" class="py-5">
+            <div class="container">
+                <div class="mb-4">
+                    <h3 class="h4 fw-bold mb-1">📁 My Projects</h3>
+                    <p class="text-secondary mb-0">Some of my notable web &amp; UI projects</p>
+                </div>
+
+                <div class="projects-carousel">
+                    <button type="button" class="btn btn-accent carousel-btn carousel-btn-left" id="btnLeft" aria-label="Scroll projects left">
+                        &lsaquo;
+                    </button>
+                    <div class="projects-track" id="projectList">
+                        <article class="card project-card">
+                            <img src="images/burger.jpg" alt="Burger Web screenshot" class="project-img" loading="lazy">
+                            <div class="card-body d-flex flex-column">
+                                <h4 class="card-title h5 text-center">Burger Web</h4>
+                                <p class="card-text text-secondary small">A restaurant landing page showcasing handcrafted burgers, featured menu items, and delivery highlights.</p>
+                                <div class="mb-3 d-flex flex-wrap gap-1">
+                                    <span class="badge text-bg-secondary">HTML</span>
+                                    <span class="badge text-bg-secondary">CSS</span>
+                                </div>
+                                <button type="button" class="btn btn-outline-secondary btn-sm w-100 mt-auto" disabled>Link Coming Soon</button>
                             </div>
-                        </div>
-                        <div class="card project-card">
-                            <img src="egy.jpeg" alt="picture" class="card-img">
-                            <div class="card-body">
-                                <h4 class="card-title text-center" id="h5">Egy Best</h4>
-                                <p class="card-text p-card">Redesign the web for become clearly.</p>
-                                <h5 id="h5"></h5>
-                                <button class="btn btn-primary view"><a href="" class="view">View</a></button>
+                        </article>
+                        <article class="card project-card">
+                            <img src="images/egybest.jpg" alt="EgyBest Redesign screenshot" class="project-img" loading="lazy">
+                            <div class="card-body d-flex flex-column">
+                                <h4 class="card-title h5 text-center">EgyBest Redesign</h4>
+                                <p class="card-text text-secondary small">A cleaner Arabic RTL redesign of the EgyBest movie browsing layout with organized categories and cards.</p>
+                                <div class="mb-3 d-flex flex-wrap gap-1">
+                                    <span class="badge text-bg-secondary">HTML</span>
+                                    <span class="badge text-bg-secondary">CSS</span>
+                                </div>
+                                <button type="button" class="btn btn-outline-secondary btn-sm w-100 mt-auto" disabled>Link Coming Soon</button>
                             </div>
-                        </div>
-                        <div class="card project-card">
-                            <img src="burger.jpeg" alt="picture" class="card-img">
-                            <div class="card-body">
-                                <h6 class="card-title text-center" id="h5">Burger Web</h6>
-                                <p class="card-text p-card">perfict</p>
-                                <h5 id="h5"></h5>
-                                <button class="btn btn-primary view"><a href="" class="view">View</a></button>
+                        </article>
+                        <article class="card project-card">
+                            <img src="images/technova.jpg" alt="TECHNOVA Store screenshot" class="project-img" loading="lazy">
+                            <div class="card-body d-flex flex-column">
+                                <h4 class="card-title h5 text-center">TECHNOVA Store</h4>
+                                <p class="card-text text-secondary small">An electronics storefront layout with category filters, featured product cards, price comparison table, and newsletter box.</p>
+                                <div class="mb-3 d-flex flex-wrap gap-1">
+                                    <span class="badge text-bg-secondary">HTML</span>
+                                    <span class="badge text-bg-secondary">CSS</span>
+                                </div>
+                                <button type="button" class="btn btn-outline-secondary btn-sm w-100 mt-auto" disabled>Link Coming Soon</button>
                             </div>
-                        </div>
-                       
-                    </section>
-                </section>
-                <button class="btn btn-primary" id="btn_right">></button>
-            </section>
-            
+                        </article>
+                        <article class="card project-card">
+                            <img src="images/coffee.jpg" alt="Coffee Smell screenshot" class="project-img" loading="lazy">
+                            <div class="card-body d-flex flex-column">
+                                <h4 class="card-title h5 text-center">Coffee Smell</h4>
+                                <p class="card-text text-secondary small">A coffee shop website featuring product cards, category tabs, a price list table, and customer reviews.</p>
+                                <div class="mb-3 d-flex flex-wrap gap-1">
+                                    <span class="badge text-bg-secondary">HTML</span>
+                                    <span class="badge text-bg-secondary">CSS</span>
+                                </div>
+                                <button type="button" class="btn btn-outline-secondary btn-sm w-100 mt-auto" disabled>Link Coming Soon</button>
+                            </div>
+                        </article>
+                        <article class="card project-card">
+                            <img src="images/audi.jpg" alt="Audi Showcase screenshot" class="project-img" loading="lazy">
+                            <div class="card-body d-flex flex-column">
+                                <h4 class="card-title h5 text-center">Audi Showcase</h4>
+                                <p class="card-text text-secondary small">A dark-themed Audi concept page with neon purple styling, car gallery cards, and a sign-up form.</p>
+                                <div class="mb-3 d-flex flex-wrap gap-1">
+                                    <span class="badge text-bg-secondary">HTML</span>
+                                    <span class="badge text-bg-secondary">CSS</span>
+                                </div>
+                                <button type="button" class="btn btn-outline-secondary btn-sm w-100 mt-auto" disabled>Link Coming Soon</button>
+                            </div>
+                        </article>
+                    </div>
+                    <button type="button" class="btn btn-accent carousel-btn carousel-btn-right" id="btnRight" aria-label="Scroll projects right">
+                        &rsaquo;
+                    </button>
+                </div>
+            </div>
         </section>
-        <section class="container-fluid mt-5 gray-div" id="certificates">
-            <section class="container-fluid">
-                <h4 class="text-black">🏆Certificates</h4>
-            </section>
-            <section class="container-fluid cards-cf mt-5" id="certificateList">
-                <div class="card-cf">
-                    <img src="Ghabbour.jpg" alt="Ghabbour Logo" class="me-3 ms-2 rounded-circle logo">
-                    <div>
-                        <h5 class="text-black">2nd Place - First Year</h5>
-                        <p class="text-black">Ghabbour 2 School</p>
-                        <div class="badge bg-primary">2025</div>
-                    </div>
+
+        <section id="certificates" class="py-5 section-muted">
+            <div class="container">
+                <div class="mb-4">
+                    <h3 class="h4 fw-bold mb-1">🏆 Certificates</h3>
+                    <p class="text-secondary mb-0">Achievements and courses completed</p>
                 </div>
-                <div class="card-cf">
-                    <img src="oracle.png" alt="Oracle Logo" class="me-3 ms-2 rounded-circle logo">
-                    <div>
-                        <h5 class="text-black">Database Design</h5>
-                        <p class="text-black">Oracle</p>
-                        <div class="badge bg-primary">2025</div>
-                    </div>
+                <div class="certificates-grid" id="certificateList">
+                    <article class="cert-card">
+                        <img src="images/ghabbour.jpg" alt="Ghabbour Foundation logo" class="cert-logo cert-logo-cover" loading="lazy">
+                        <div>
+                            <h4 class="h6 fw-bold mb-1">2nd Place - First Year</h4>
+                            <p class="text-secondary small mb-2">Ghabbour 2 School</p>
+                            <span class="badge badge-accent">2025</span>
+                        </div>
+                    </article>
+                    <article class="cert-card">
+                        <img src="images/oracle.png" alt="Oracle logo" class="cert-logo cert-logo-contain" loading="lazy">
+                        <div>
+                            <h4 class="h6 fw-bold mb-1">Database Design</h4>
+                            <p class="text-secondary small mb-2">Oracle</p>
+                            <span class="badge badge-accent">2025</span>
+                        </div>
+                    </article>
+                    <article class="cert-card">
+                        <img src="images/oracle.png" alt="Oracle logo" class="cert-logo cert-logo-contain" loading="lazy">
+                        <div>
+                            <h4 class="h6 fw-bold mb-1">Database Programming with SQL</h4>
+                            <p class="text-secondary small mb-2">Oracle</p>
+                            <span class="badge badge-accent">2025</span>
+                        </div>
+                    </article>
                 </div>
-                <div class="card-cf">
-                    <img src="oracle.png" alt="Oracle Logo" class="me-3 ms-2 rounded-circle logo">
-                    <div>
-                        <h5 class="text-black">Database Programming with SQL</h5>
-                        <p class="text-black">Oracle</p>
-                        <div class="badge bg-primary">2025</div>
-                    </div>
-                </div>
-            </section>
+            </div>
         </section>
-        <section class="container-fluid" style="width: 98%; padding: 5px;">
-            <h4 class="text-black">📧Contact Me</h4>
-            <p class="text-black">Feel free to reach out!</p>
-            <section class="cons_div">
-                <div class="con_div">
-                    <img src="6424084 - Copy.png" alt="githup logo" class="rounded-circle logo logo2">
-                    <h5 class="text-black">Githup</h5>
-                    <p class="text-black">hvhjhj</p>
+
+        <section id="contact" class="py-5">
+            <div class="container">
+                <div class="mb-4">
+                    <h3 class="h4 fw-bold mb-1">📧 Contact Me</h3>
+                    <p class="text-secondary mb-0">Feel free to reach out!</p>
                 </div>
-                <div class="con_div">
-                    <img src="3536505 - Copy.png" alt="" class="rounded-circle logo logo2">
-                    <h5 class="text-black">Linked in</h5>
-                    <p class="text-black">hvhjhj</p>
+                <div class="contact-grid">
+                    <a href="https://github.com/3li-bakry" target="_blank" rel="noopener noreferrer" class="contact-card">
+                        <img src="images/github.png" alt="GitHub icon" class="contact-logo" loading="lazy">
+                        <h4 class="h6 fw-bold mb-1">GitHub</h4>
+                        <p class="text-secondary small mb-0">@3li-bakry</p>
+                    </a>
+                    <!-- Replace with your LinkedIn link, e.g. wrap with <a href="https://linkedin.com/in/your-handle" ...> -->
+                    <div class="contact-card contact-card-placeholder">
+                        <img src="images/linkedin.png" alt="LinkedIn icon" class="contact-logo" loading="lazy">
+                        <h4 class="h6 fw-bold mb-1">LinkedIn</h4>
+                        <p class="text-secondary small mb-0">Coming soon</p>
+                    </div>
+                    <!-- Replace with your X profile link, e.g. <a href="https://x.com/your-handle" ...> -->
+                    <div class="contact-card contact-card-placeholder">
+                        <img src="images/x.jpg" alt="X (Twitter) icon" class="contact-logo rounded-circle" loading="lazy">
+                        <h4 class="h6 fw-bold mb-1">X</h4>
+                        <p class="text-secondary small mb-0">Coming soon</p>
+                    </div>
+                    <!-- Replace with your email, e.g. <a href="mailto:you@example.com" ...> -->
+                    <div class="contact-card contact-card-placeholder">
+                        <img src="images/email.png" alt="Email icon" class="contact-logo" loading="lazy">
+                        <h4 class="h6 fw-bold mb-1">Email</h4>
+                        <p class="text-secondary small mb-0">Coming soon</p>
+                    </div>
                 </div>
-                <div class="con_div">
-                    <img src="X.jpg" alt="X" class="rounded-circle logo logo2">
-                    <h5 class="text-black">X</h5>
-                    <p class="text-black">hvhjhj</p>
-                </div>
-                <div class="con_div">
-                    <img src="6806987 - Copy.png" alt="" class="rounded-circle logo logo2">
-                    <h5 class="text-black">Email</h5>
-                    <p class="text-black">hvhjhj</p>
-                </div>
-            </section>
+            </div>
         </section>
     </main>
+
+    <footer class="bg-dark text-light py-3 text-center small">
+        <div class="container">
+            <p class="mb-0 opacity-75">&copy; 2026 Ali Bakry. Built with HTML, CSS, Bootstrap &amp; JavaScript.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
 </body>
-<script src="script.js"></script>
-</html> 
+</html>

@@ -1,109 +1,143 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Admin Page</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | Ali Bakry Portfolio</title>
+    <link rel="icon" type="image/png" href="images/favicon.png">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
-    <link rel="icon" href="sc1.png">
-    <style> 
-        *{border-radius: 10px;} 
-        
-        #span1{
-            color : rgb(135, 12, 213);
-            font-weight : bolder;
-            font-size : 25px
-        }
-    </style>
+    <link rel="stylesheet" href="css/admin.css">
 </head>
 <body>
-    <nav class="navbar navbar-expand bg-dark text-light" style="border-radius: 0%;">
-        <div class="container-fluid">
-            <a href="#" class="navbar-brand text-white"><span id="span1">&lt;\&gt;</span>Portfolio</a>
-            <div class="navbar-nav bg-dark">
-                <a href="index.html" class="nav-link nav-item text-secondary">Home</a>
-                <a href="index.html#projects" class="nav-link nav-item text-secondary">Projects</a>
-                <a href="index.html#certificates" class="nav-link nav-item text-secondary">Certificates</a>
-                <a href="" class="nav-link nav-item text-secondary">Contact</a>
+    <nav class="navbar navbar-expand-md navbar-dark bg-dark shadow-sm">
+        <div class="container">
+            <a href="index.html" class="navbar-brand fw-semibold">
+                <span class="brand-accent">&lt;\&gt;</span> Portfolio
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#adminNav" aria-controls="adminNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="adminNav">
+                <ul class="navbar-nav mx-auto mb-2 mb-md-0 gap-md-2">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="index.html#projects" class="nav-link">Projects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="index.html#certificates" class="nav-link">Certificates</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="index.html#contact" class="nav-link">Contact</a>
+                    </li>
+                </ul>
+                <a href="admin.html" class="btn btn-accent btn-sm px-3" aria-current="page">⚙️ Admin</a>
             </div>
-            <a href="admin.html" class="btn btn-primary">⚙️Admin</a>
         </div>
     </nav>
-    
-    <div class="container-fluid mt-5" style="width: 93%; background-color: rgb(170, 176, 186); padding: 5px;">
-        <h1>⚙️Admin Panel</h1>
-        <div id="message" class="alert alert-success" style="display: none;"></div>
-        <div class="mb-3">
-            <button type="button" class="btn btn-danger btn-sm" id="clearProjects">🗑️ Clear all projects</button>
-            <button type="button" class="btn btn-danger btn-sm" id="clearCertificates">🗑️ Clear all certificates</button>
+
+    <main class="container py-4 py-md-5">
+        <div class="admin-shell p-3 p-md-4 rounded-4 shadow-sm">
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                <h1 class="h3 fw-bold mb-0">⚙️ Admin Panel</h1>
+                <div class="d-flex flex-wrap gap-2">
+                    <button type="button" class="btn btn-success btn-sm" id="exportJson">⬇️ Export data.json</button>
+                    <button type="button" class="btn btn-outline-danger btn-sm" id="clearProjects">🗑️ Clear draft projects</button>
+                    <button type="button" class="btn btn-outline-danger btn-sm" id="clearCertificates">🗑️ Clear draft certificates</button>
+                </div>
+            </div>
+
+            <div class="alert alert-info small" role="alert">
+                Items added here are saved locally in <strong>this browser</strong> as drafts so you can preview them on the portfolio page.
+                To publish changes for <strong>all visitors</strong>, click <strong>Export data.json</strong> and replace <code>data.json</code> in the repository.
+            </div>
+
+            <div id="message" class="alert d-none" role="status" aria-live="polite"></div>
+
+            <!-- Add Project Form -->
+            <form class="admin-card p-3 p-md-4 mb-4" id="pForm" novalidate>
+                <h2 class="h5 fw-bold mb-3">📁 Add New Project</h2>
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <label for="projectTitle" class="form-label">Project Title <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" placeholder="Enter project title" id="projectTitle" required>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="projectLink" class="form-label">Project Link</label>
+                        <input type="url" class="form-control" placeholder="https://github.com/username/project" id="projectLink">
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="projectImage" class="form-label">Image URL or Path</label>
+                        <input type="text" class="form-control" placeholder="images/project.jpg or https://..." id="projectImage">
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="projectTechnologies" class="form-label">Technologies <span class="text-secondary small">(Comma separated)</span></label>
+                        <input type="text" class="form-control" placeholder="e.g. HTML, CSS, JavaScript" id="projectTechnologies">
+                    </div>
+                    <div class="col-12">
+                        <label for="projectDescription" class="form-label">Description <span class="text-danger">*</span></label>
+                        <textarea class="form-control" placeholder="Describe your project..." rows="4" id="projectDescription" required></textarea>
+                    </div>
+                    <div class="col-12 d-flex justify-content-end">
+                        <button class="btn btn-accent px-4" type="submit">+ Add Project</button>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Draft Projects List -->
+            <section class="admin-card p-3 p-md-4 mb-4" aria-labelledby="draftProjectsHeading">
+                <h2 id="draftProjectsHeading" class="h6 fw-bold mb-3">Local Draft Projects</h2>
+                <ul class="list-group list-group-flush" id="draftProjectsList"></ul>
+                <p class="text-secondary small mb-0 d-none" id="noDraftProjects">No local draft projects yet.</p>
+            </section>
+
+            <!-- Add Certificate Form -->
+            <form class="admin-card p-3 p-md-4 mb-4" id="cfForm" novalidate>
+                <h2 class="h5 fw-bold mb-3">🏆 Add New Certificate</h2>
+                <div class="row g-3">
+                    <div class="col-12 col-md-6">
+                        <label for="certificateTitle" class="form-label">Certificate Title <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" placeholder="Enter certificate title" id="certificateTitle" required>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="certificateIssuer" class="form-label">Issuer</label>
+                        <input type="text" class="form-control" placeholder="e.g. Oracle" id="certificateIssuer">
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="certificateYear" class="form-label">Year</label>
+                        <select class="form-select" id="certificateYear">
+                            <option value="2026">2026</option>
+                            <option value="2025">2025</option>
+                            <option value="2024">2024</option>
+                            <option value="2023">2023</option>
+                            <option value="2022">2022</option>
+                            <option value="2021">2021</option>
+                            <option value="2020">2020</option>
+                            <option value="2019">2019</option>
+                            <option value="2018">2018</option>
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-6">
+                        <label for="certificateImage" class="form-label">Image URL or Path</label>
+                        <input type="text" class="form-control" placeholder="images/oracle.png or https://..." id="certificateImage">
+                    </div>
+                    <div class="col-12 d-flex justify-content-end">
+                        <button class="btn btn-accent px-4" type="submit">+ Add Certificate</button>
+                    </div>
+                </div>
+            </form>
+
+            <!-- Draft Certificates List -->
+            <section class="admin-card p-3 p-md-4" aria-labelledby="draftCertificatesHeading">
+                <h2 id="draftCertificatesHeading" class="h6 fw-bold mb-3">Local Draft Certificates</h2>
+                <ul class="list-group list-group-flush" id="draftCertificatesList"></ul>
+                <p class="text-secondary small mb-0 d-none" id="noDraftCertificates">No local draft certificates yet.</p>
+            </section>
         </div>
+    </main>
 
-        <form action="" class="mb-3" style="position: relative; height: 410px; background-color: white; padding: 10px;" id="p_form">
-            <h4>📁 Add New Project</h4>
-           <div class="row">
-                <div class="col col-6">
-                    <label for="projectTitle">Project Title <span style="color: red;">*</span></label>
-                    <input type="text" class="form-control" placeholder="Enter Project title" id="projectTitle" required>
-                </div>
-                <div class="col col-6">
-                    <label for="projectLink">Project Link</label>
-                    <input type="text" class="form-control" placeholder="https://github.com/username/project" id="projectLink">
-                </div>
-            </div>
-            <br>
-            <div class="row">
-                <div class="col col-6">
-                    <label for="projectImage">Image URL</label>
-                    <input type="text" class="form-control" placeholder="https://example.com/image.jpg" id="projectImage">
-                </div>
-                <div class="col col-6">
-                    <label for="projectTechnologies">Technologies <span style="color: gray; font-size: 13px;">(Comma Separated)</span></label>
-                    <input type="text" class="form-control" placeholder="e.g. Python,FastAPI,NodeJS" id="projectTechnologies">
-                </div>
-            </div>
-            <br>
-            <div class="row">
-                <div class="col col-12">
-                    <label for="projectDescription">Description <span style="color: red;">*</span></label>
-                    <textarea name="" class="form-control" placeholder="Describe Your Project..." style="width: 100%; min-height: 100px; max-height: 100px;" id="projectDescription" required></textarea>
-                </div>
-            </div>
-            <button class="btn btn-primary" style="position: absolute; right: 0.5%; bottom: 2%;" type="submit">+ Add Project</button>
-        </form>
-
-        <form action="" style="position: relative; background-color: white; height: 228px; padding: 10px;" id="cf-form">
-            <h4>🏆 Add New Certificate</h4>
-            <div class="row">
-                <div class="col col-6">
-                    <label for="certificateTitle">Certificate Title <span style="color: red;">*</span></label>
-                    <input type="text" class="form-control" placeholder="Enter Certificate title" id="certificateTitle" required>
-                </div>
-                <div class="col col-6">
-                    <label for="certificateIssuer">Issuer</label>
-                    <input type="text" class="form-control" placeholder="e.g. Microsoft" id="certificateIssuer">
-                </div>
-            </div>
-            <div class="row">
-                <div class="col col-6">
-                    <label for="certificateYear">Year</label><br>
-                    <select style="width: 100%; height: 60%;" id="certificateYear">
-                        <option value="2026">2026</option>
-                        <option value="2025">2025</option>
-                        <option value="2024">2024</option>
-                        <option value="2023">2023</option>
-                        <option value="2022">2022</option>
-                        <option value="2021">2021</option>
-                        <option value="2020">2020</option>
-                        <option value="2019">2019</option>
-                        <option value="2018">2018</option>
-                    </select>
-                </div>
-                <div class="col col-6">
-                    <label for="certificateImage">Image URL</label>
-                    <input type="text" class="form-control" placeholder="https://example.com/image.jpg" id="certificateImage">
-                </div>
-            </div>
-            <button class="btn btn-primary" style="position: absolute; right: 0.5%; bottom: 2.5%;" type="submit">+ Add Certificate</button>
-        </form>
-    </div>
-    <script src="admin.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/admin.js"></script>
 </body>
 </html>
